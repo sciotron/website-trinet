@@ -64,12 +64,12 @@
         
         <!-- Logo Brand TRI.NET -->
         <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
-          <div class="relative flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-sky-100 dark:from-slate-800 dark:to-slate-800 border border-blue-200/70 dark:border-slate-700 p-1 shadow-sm group-hover:scale-105 transition-transform">
-            <!-- Menggunakan file logo.png dengan fallback SVG elegan jika file belum diupload -->
+          <div class="relative flex items-center justify-center w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 border-2 border-trinet-blue/80 dark:border-sky-500/70 overflow-hidden shadow-md group-hover:scale-105 transition-transform">
+            <!-- Menggunakan file logo.png full border dengan fallback SVG elegan jika file belum diupload -->
             <img 
               src="logo.png" 
               alt="Logo TRI.NET - PT Teknologi Radiansi Informasi" 
-              class="w-full h-full object-contain"
+              class="w-full h-full object-cover scale-125"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
             <div class="hidden flex items-center justify-center w-full h-full text-trinet-blue dark:text-sky-400">
@@ -212,11 +212,11 @@
             <div class="relative bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-soft transition-colors duration-300">
               <!-- Showcase Logo TRI.NET -->
               <div class="flex flex-col items-center text-center pb-6 border-b border-slate-100 dark:border-slate-800">
-                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-gradient-to-b from-sky-50 to-white dark:from-slate-800 dark:to-slate-800/80 border border-blue-100 dark:border-slate-700 p-4 flex items-center justify-center shadow-inner mb-4">
+                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white dark:bg-slate-800 border-2 border-trinet-blue/40 dark:border-sky-500/40 overflow-hidden flex items-center justify-center shadow-md mb-4">
                   <img 
                     src="logo.png" 
                     alt="Logo Resmi TRI.NET" 
-                    class="w-full h-full object-contain drop-shadow-md"
+                    class="w-full h-full object-cover scale-125 drop-shadow-md"
                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                   />
                   <div class="hidden flex flex-col items-center text-trinet-blue dark:text-sky-400">
@@ -902,11 +902,11 @@
         <!-- Kolom Identitas Perusahaan -->
         <div class="lg:col-span-5">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center">
+            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-sky-400/70 overflow-hidden flex items-center justify-center shadow-md">
               <img 
                 src="logo.png" 
                 alt="Logo TRI.NET" 
-                class="w-full h-full object-contain"
+                class="w-full h-full object-cover scale-125"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
               <i data-lucide="wifi" class="hidden w-7 h-7 text-trinet-blue"></i>
