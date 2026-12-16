@@ -1020,6 +1020,116 @@
           <h4 class="font-display font-bold text-white text-base mb-4">Hubungi Kami</h4>
           <ul class="space-y-3 text-sm text-slate-400">
             <li class="flex items-center gap-3">
+              <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <a href="https://wa.me/628211776352" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+62 821-1776-352 (WhatsApp Admin)</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <a href="mailto:teknologiradiansiinformasi@gmail.com" class="hover:text-white transition-colors break-all">teknologiradiansiinformasi@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>Layanan Pelanggan & Teknisi: Senin – Minggu (24 Jam)</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="tahun-sekarang">2026</span> PT Teknologi Radiansi Informasi (TRI.NET). Hak Cipta Dilindungi.</p>
+        <p class="text-slate-400 font-medium">"Menjangkau yang belum terjangkau"</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 9. TOMBOL MELAYANG (KIRI: SCROLL TOP, KANAN: LOGO WA) ==================== -->
+  <!-- Tombol Panah Scroll ke Atas (Kiri Bawah) -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    aria-label="Kembali ke Atas"
+    title="Kembali ke Atas"
+    class="fixed bottom-5 left-5 z-50 w-12 h-12 rounded-full bg-trinet-blue hover:bg-blue-700 text-white shadow-lg shadow-blue-600/30 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:scale-110">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Tombol WhatsApp Melayang (Kanan Bawah - Logo WA Saja) -->
+  <a
+    href="https://wa.me/628211776352?text=Halo%20Admin%20TRI.NET,%20saya%20ingin%20bertanya%20seputar%20layanan%20internet%20WiFi."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp Admin TRI.NET"
+    title="Chat WhatsApp (+62 821-1776-352)"
+    class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-600/35 flex items-center justify-center transition-all duration-300 hover:scale-110">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== 10. JAVASCRIPT INTERAKTIF ==================== -->
+  <script>
+    // Inisialisasi Ikon Lucide
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // Efek Typewriter di Beranda
+    (function initTypewriter() {
+      const targetEl = document.getElementById('typewriter-text');
+      if (!targetEl) return;
+
+      const kataList = [
+        'Pelosok Negeri',
+        'Rumah & Keluarga',
+        'Pelaku UMKM',
+        'Desa Digital'
+      ];
+      let kataIdx = 0;
+      let hurufIdx = kataList[0].length;
+      let sedangMenghapus = true;
+
+      function ketikLoop() {
+        const kataAktif = kataList[kataIdx];
+        if (sedangMenghapus) {
+          hurufIdx--;
+          targetEl.textContent = kataAktif.substring(0, hurufIdx);
+          if (hurufIdx <= 0) {
+            sedangMenghapus = false;
+            kataIdx = (kataIdx + 1) % kataList.length;
+            setTimeout(ketikLoop, 350);
+            return;
+          }
+          setTimeout(ketikLoop, 55);
+        } else {
+          hurufIdx++;
+          targetEl.textContent = kataAktif.substring(0, hurufIdx);
+          if (hurufIdx >= kataAktif.length) {
+            sedangMenghapus = true;
+            setTimeout(ketikLoop, 2200);
+            return;
+          }
+          setTimeout(ketikLoop, 95);
+        }
+      }
+
+      setTimeout(ketikLoop, 2000);
+    })();
+
+    // Tampilkan / Sembunyikan Tombol Scroll ke Atas
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    window.addEventListener('scroll', () => {
+      if (!scrollTopBtn) return;
+      if (window.scrollY > 320) {
+        scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        scrollTopBtn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        scrollTopBtn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    });
+
     // Animasi Wallpaper Jaringan WiFi & Sinyal Bergerak (Seluruh Layar)
     (function initNetworkCanvas() {
       const canvas = document.getElementById('network-canvas');
@@ -1032,7 +1142,6 @@
       let dataPackets = [];
       const pointer = { x: null, y: null };
 
-      // Lacak pergerakan kursor / sentuhan agar jaringan merespons interaksi
       window.addEventListener('mousemove', (e) => {
         pointer.x = e.clientX;
         pointer.y = e.clientY;
@@ -1042,74 +1151,83 @@
         pointer.y = null;
       });
 
+      function spawnWifiWaveFromNode(source) {
+        if (!source) return;
+        wifiWaves.push({
+          x: source.x,
+          y: source.y,
+          radius: 8,
+          maxRadius: 125 + Math.random() * 55,
+          alpha: 0.85,
+          angle: -Math.PI / 2 + (Math.random() - 0.5) * 0.7
+        });
+      }
+
       function resizeCanvas() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
 
-        const jumlahNode = Math.min(Math.floor((width * height) / 18000), 65);
+        const jumlahNode = Math.min(Math.floor((width * height) / 15000), 75);
         nodes = [];
+        wifiWaves = [];
         for (let i = 0; i < jumlahNode; i++) {
-          nodes.push({
+          const node = {
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.6,
-            vy: (Math.random() - 0.5) * 0.6,
-            radius: Math.random() * 2 + 1.8,
-            isRouter: i % 8 === 0 // Sebagian node berperan sebagai pemancar WiFi
-          });
+            vx: (Math.random() - 0.5) * 0.75,
+            vy: (Math.random() - 0.5) * 0.75,
+            radius: Math.random() * 2 + 2,
+            isRouter: i % 6 === 0
+          };
+          nodes.push(node);
+          // Langsung tampilkan beberapa gelombang WiFi sejak awal dimuat
+          if (node.isRouter && wifiWaves.length < 6) {
+            spawnWifiWaveFromNode(node);
+          }
         }
       }
 
-      // Memunculkan gelombang sinyal WiFi (lengkungan gelombang radio) secara berkala
       function spawnWifiWave() {
         if (nodes.length === 0) return;
         const routers = nodes.filter(n => n.isRouter);
         const source = routers.length > 0
           ? routers[Math.floor(Math.random() * routers.length)]
           : nodes[Math.floor(Math.random() * nodes.length)];
-
-        wifiWaves.push({
-          x: source.x,
-          y: source.y,
-          radius: 6,
-          maxRadius: 110 + Math.random() * 50,
-          alpha: 0.75,
-          angle: -Math.PI / 2 + (Math.random() - 0.5) * 0.8 // Arah pancaran ke atas
-        });
+        spawnWifiWaveFromNode(source);
       }
 
       function animateNetwork() {
         ctx.clearRect(0, 0, width, height);
         const isDark = document.documentElement.classList.contains('dark');
-        const nodeColor = isDark ? 'rgba(56, 189, 248, 0.8)' : 'rgba(2, 132, 199, 0.65)';
-        const routerColor = isDark ? 'rgba(251, 191, 36, 0.95)' : 'rgba(234, 88, 12, 0.85)';
-        const maxDist = 155;
+        const nodeColor = isDark ? 'rgba(56, 189, 248, 0.85)' : 'rgba(2, 132, 199, 0.7)';
+        const routerColor = isDark ? 'rgba(251, 191, 36, 1)' : 'rgba(234, 88, 12, 0.9)';
+        const maxDist = 165;
 
         // 1. Gambar & perbarui gelombang sinyal WiFi
-        if (Math.random() < 0.035 && wifiWaves.length < 10) {
+        if (Math.random() < 0.06 && wifiWaves.length < 14) {
           spawnWifiWave();
         }
 
         for (let w = wifiWaves.length - 1; w >= 0; w--) {
           const wave = wifiWaves[w];
-          wave.radius += 0.95;
-          wave.alpha = (1 - wave.radius / wave.maxRadius) * (isDark ? 0.55 : 0.45);
+          wave.radius += 1.1;
+          wave.alpha = (1 - wave.radius / wave.maxRadius) * (isDark ? 0.65 : 0.55);
 
           if (wave.radius >= wave.maxRadius) {
             wifiWaves.splice(w, 1);
             continue;
           }
 
-          // Gambar 3 busur sinyal WiFi khas ikon WiFi
+          // Gambar 3 busur gelombang WiFi
           for (let arcIdx = 0; arcIdx < 3; arcIdx++) {
-            const r = wave.radius - arcIdx * 10;
-            if (r > 4) {
+            const r = wave.radius - arcIdx * 11;
+            if (r > 5) {
               ctx.beginPath();
-              ctx.arc(wave.x, wave.y, r, wave.angle - 0.65, wave.angle + 0.65);
+              ctx.arc(wave.x, wave.y, r, wave.angle - 0.7, wave.angle + 0.7);
               ctx.strokeStyle = isDark
-                ? `rgba(56, 189, 248, ${wave.alpha * (1 - arcIdx * 0.22)})`
-                : `rgba(0, 102, 204, ${wave.alpha * (1 - arcIdx * 0.22)})`;
-              ctx.lineWidth = 2;
+                ? `rgba(56, 189, 248, ${wave.alpha * (1 - arcIdx * 0.2)})`
+                : `rgba(0, 102, 204, ${wave.alpha * (1 - arcIdx * 0.2)})`;
+              ctx.lineWidth = 2.2;
               ctx.lineCap = 'round';
               ctx.stroke();
             }
@@ -1125,9 +1243,18 @@
           if (n1.x < 0 || n1.x > width) n1.vx *= -1;
           if (n1.y < 0 || n1.y > height) n1.vy *= -1;
 
+          // Efek cincin sinyal pada titik router
+          if (n1.isRouter) {
+            ctx.beginPath();
+            ctx.arc(n1.x, n1.y, n1.radius + 5, 0, Math.PI * 2);
+            ctx.strokeStyle = isDark ? 'rgba(251, 191, 36, 0.35)' : 'rgba(234, 88, 12, 0.28)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
           // Gambar titik node / router
           ctx.beginPath();
-          ctx.arc(n1.x, n1.y, n1.isRouter ? n1.radius + 1.4 : n1.radius, 0, Math.PI * 2);
+          ctx.arc(n1.x, n1.y, n1.isRouter ? n1.radius + 1.5 : n1.radius, 0, Math.PI * 2);
           ctx.fillStyle = n1.isRouter ? routerColor : nodeColor;
           ctx.fill();
 
@@ -1136,15 +1263,15 @@
             const dxP = n1.x - pointer.x;
             const dyP = n1.y - pointer.y;
             const distP = Math.sqrt(dxP * dxP + dyP * dyP);
-            if (distP < 180) {
-              const alphaP = (1 - distP / 180) * (isDark ? 0.5 : 0.35);
+            if (distP < 190) {
+              const alphaP = (1 - distP / 190) * (isDark ? 0.6 : 0.45);
               ctx.beginPath();
               ctx.moveTo(n1.x, n1.y);
               ctx.lineTo(pointer.x, pointer.y);
               ctx.strokeStyle = isDark
                 ? `rgba(251, 191, 36, ${alphaP})`
                 : `rgba(234, 88, 12, ${alphaP})`;
-              ctx.lineWidth = 1.2;
+              ctx.lineWidth = 1.4;
               ctx.stroke();
             }
           }
@@ -1157,23 +1284,23 @@
             const dist = Math.sqrt(dx * dx + dy * dy);
 
             if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * (isDark ? 0.4 : 0.28);
+              const alpha = (1 - dist / maxDist) * (isDark ? 0.45 : 0.32);
               ctx.beginPath();
               ctx.moveTo(n1.x, n1.y);
               ctx.lineTo(n2.x, n2.y);
               ctx.strokeStyle = isDark
                 ? `rgba(56, 189, 248, ${alpha})`
                 : `rgba(0, 102, 204, ${alpha})`;
-              ctx.lineWidth = 1;
+              ctx.lineWidth = 1.1;
               ctx.stroke();
 
-              // Sesekali kirim paket data bercahaya meluncur di sepanjang garis koneksi
-              if (Math.random() < 0.0012 && dataPackets.length < 18) {
+              // Kirim paket data bercahaya meluncur di sepanjang garis koneksi
+              if (Math.random() < 0.002 && dataPackets.length < 24) {
                 dataPackets.push({
                   from: n1,
                   to: n2,
                   progress: 0,
-                  speed: 0.018 + Math.random() * 0.015
+                  speed: 0.02 + Math.random() * 0.015
                 });
               }
             }
@@ -1192,9 +1319,9 @@
           const py = pkt.from.y + (pkt.to.y - pkt.from.y) * pkt.progress;
 
           ctx.beginPath();
-          ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
           ctx.fillStyle = isDark ? '#38BDF8' : '#EA580C';
-          ctx.shadowBlur = 8;
+          ctx.shadowBlur = 10;
           ctx.shadowColor = isDark ? '#38BDF8' : '#F59E0B';
           ctx.fill();
           ctx.shadowBlur = 0;
