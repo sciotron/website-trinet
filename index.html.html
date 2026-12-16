@@ -20,6 +20,7 @@
   <!-- Konfigurasi Warna & Tipografi Khusus TRI.NET -->
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -44,17 +45,26 @@
       }
     };
   </script>
+
+  <!-- Inisialisasi Tema Awal (Mencegah Kedipan Layar Saat Reload) -->
+  <script>
+    if (localStorage.getItem('trinet-theme') === 'dark' || (!('trinet-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden transition-colors duration-300">
 
   <!-- ==================== 1. NAVBAR STICKY ==================== -->
-  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         
         <!-- Logo Brand TRI.NET -->
         <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
-          <div class="relative flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-sky-100 border border-blue-200/70 p-1 shadow-sm group-hover:scale-105 transition-transform">
+          <div class="relative flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-sky-100 dark:from-slate-800 dark:to-slate-800 border border-blue-200/70 dark:border-slate-700 p-1 shadow-sm group-hover:scale-105 transition-transform">
             <!-- Menggunakan file logo.png dengan fallback SVG elegan jika file belum diupload -->
             <img 
               src="logo.png" 
@@ -62,54 +72,74 @@
               class="w-full h-full object-contain"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <div class="hidden flex items-center justify-center w-full h-full text-trinet-blue">
+            <div class="hidden flex items-center justify-center w-full h-full text-trinet-blue dark:text-sky-400">
               <i data-lucide="wifi" class="w-7 h-7"></i>
             </div>
           </div>
           <div class="flex flex-col">
             <div class="flex items-center tracking-tight font-display font-extrabold text-xl sm:text-2xl leading-none">
-              <span class="text-trinet-blue">TRI</span><span class="text-amber-500">.</span><span class="text-trinet-orange">NET</span>
+              <span class="text-trinet-blue dark:text-sky-400">TRI</span><span class="text-amber-500">.</span><span class="text-trinet-orange">NET</span>
             </div>
-            <span class="text-[11px] font-medium text-slate-500 tracking-wide mt-0.5">PT Teknologi Radiansi Informasi</span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide mt-0.5">PT Teknologi Radiansi Informasi</span>
           </div>
         </a>
 
         <!-- Menu Navigasi Desktop -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
-          <a href="#beranda" class="hover:text-trinet-blue transition-colors">Beranda</a>
-          <a href="#tentang" class="hover:text-trinet-blue transition-colors">Tentang Kami</a>
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <a href="#beranda" class="hover:text-trinet-blue dark:hover:text-sky-400 transition-colors">Beranda</a>
+          <a href="#tentang" class="hover:text-trinet-blue dark:hover:text-sky-400 transition-colors">Tentang Kami</a>
           <a href="#voucher" class="hover:text-trinet-orange transition-colors flex items-center gap-1.5">
             <span>Voucher WiFi</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-orange-100 text-trinet-orange rounded-md">Online</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-orange-100 dark:bg-orange-500/20 text-trinet-orange dark:text-orange-300 rounded-md">Online</span>
           </a>
-          <a href="#paket" class="hover:text-trinet-blue transition-colors">WiFi Rumahan</a>
-          <a href="#keunggulan" class="hover:text-trinet-blue transition-colors">Keunggulan</a>
-          <a href="#daftar" class="hover:text-trinet-blue transition-colors">Kontak</a>
+          <a href="#paket" class="hover:text-trinet-blue dark:hover:text-sky-400 transition-colors">WiFi Rumahan</a>
+          <a href="#keunggulan" class="hover:text-trinet-blue dark:hover:text-sky-400 transition-colors">Keunggulan</a>
+          <a href="#daftar" class="hover:text-trinet-blue dark:hover:text-sky-400 transition-colors">Kontak</a>
         </nav>
 
-        <!-- CTA Desktop -->
+        <!-- CTA & Tombol Tema Desktop -->
         <div class="hidden md:flex items-center gap-3">
+          <button 
+            type="button" 
+            onclick="toggleTheme()" 
+            aria-label="Ubah Mode Siang / Malam" 
+            title="Mode Siang / Malam"
+            class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-all">
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          </button>
+
           <a href="#daftar" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-trinet-blue to-trinet-sky hover:from-blue-700 hover:to-sky-700 shadow-md shadow-blue-600/20 transition-all hover:-translate-y-0.5">
             <span>Berlangganan Sekarang</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
 
-        <!-- Tombol Menu Mobile -->
-        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:text-trinet-blue hover:bg-slate-100 transition-colors">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
+        <!-- Tombol Tema & Menu Mobile -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button 
+            type="button" 
+            onclick="toggleTheme()" 
+            aria-label="Ubah Mode Siang / Malam" 
+            class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 border border-slate-200/80 dark:border-slate-700 transition-colors">
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-trinet-blue dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Dropdown Menu Mobile -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
-      <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-trinet-blue">Beranda</a>
-      <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-trinet-blue">Tentang Kami</a>
-      <a href="#voucher" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-trinet-orange hover:bg-orange-50">Voucher WiFi Online</a>
-      <a href="#paket" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-trinet-blue">Paket WiFi Rumahan</a>
-      <a href="#keunggulan" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-trinet-blue">Keunggulan & Jangkauan</a>
-      <a href="#daftar" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-trinet-blue">Hubungi Kami</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-trinet-blue">Beranda</a>
+      <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-trinet-blue">Tentang Kami</a>
+      <a href="#voucher" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-trinet-orange hover:bg-orange-50 dark:hover:bg-slate-800">Voucher WiFi Online</a>
+      <a href="#paket" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-trinet-blue">Paket WiFi Rumahan</a>
+      <a href="#keunggulan" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-trinet-blue">Keunggulan & Jangkauan</a>
+      <a href="#daftar" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-trinet-blue">Hubungi Kami</a>
       <div class="pt-2">
         <a href="#daftar" class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-trinet-blue to-trinet-sky shadow-md">
           <span>Berlangganan Sekarang</span>
@@ -120,10 +150,10 @@
   </header>
 
   <!-- ==================== 2. HERO SECTION ==================== -->
-  <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-white via-sky-50/60 to-slate-50 pt-12 pb-20 lg:pt-20 lg:pb-28">
+  <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-white via-sky-50/60 to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-12 pb-20 lg:pt-20 lg:pb-28 transition-colors duration-300">
     <!-- Dekorasi Latar Belakang Abstrak -->
-    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl"></div>
-    <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500/10 dark:bg-blue-500/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-amber-500/10 dark:bg-amber-500/10 blur-3xl"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -131,17 +161,17 @@
         <!-- Konten Kiri Hero -->
         <div class="lg:col-span-7 text-center lg:text-left">
           <!-- Badge Tagline -->
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-trinet-blue text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200/80 dark:border-blue-800 text-trinet-blue dark:text-sky-400 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
             <span class="flex h-2 w-2 rounded-full bg-trinet-green animate-ping"></span>
             <span>Tagline Resmi: "Menjangkau yang belum terjangkau"</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] text-slate-900 tracking-tight leading-[1.15] mb-6">
-            Koneksi Internet Cepat & Stabil Hingga ke <span class="text-transparent bg-clip-text bg-gradient-to-r from-trinet-blue via-trinet-sky to-trinet-orange">Pelosok Negeri</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
+            Koneksi Internet Cepat & Stabil Hingga ke <span class="text-transparent bg-clip-text bg-gradient-to-r from-trinet-blue via-trinet-sky to-trinet-orange dark:from-sky-400 dark:via-cyan-300 dark:to-amber-400">Pelosok Negeri</span>
           </h1>
 
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-            <strong class="text-slate-800">PT Teknologi Radiansi Informasi (TRI.NET)</strong> menghadirkan infrastruktur jaringan fiber optik dan wireless berkecepatan tinggi, tanpa batasan kuota (Unlimited), serta dukungan teknis 24/7 untuk rumah tangga, UMKM, dan perkantoran.
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            <strong class="text-slate-800 dark:text-white">PT Teknologi Radiansi Informasi (TRI.NET)</strong> menghadirkan infrastruktur jaringan fiber optik dan wireless berkecepatan tinggi, tanpa batasan kuota (Unlimited), serta dukungan teknis 24/7 untuk rumah tangga, UMKM, dan perkantoran.
           </p>
 
           <!-- Tombol CTA Hero -->
@@ -157,18 +187,18 @@
           </div>
 
           <!-- Highlight Keunggulan Singkat -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-slate-200/80 max-w-xl mx-auto lg:mx-0">
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-slate-200/80 dark:border-slate-800 max-w-xl mx-auto lg:mx-0">
             <div>
-              <div class="font-display font-extrabold text-xl sm:text-2xl text-trinet-blue">99.9%</div>
-              <div class="text-xs sm:text-sm text-slate-500 font-medium">SLA Uptime Jaringan</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-trinet-blue dark:text-sky-400">99.9%</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">SLA Uptime Jaringan</div>
             </div>
             <div>
-              <div class="font-display font-extrabold text-xl sm:text-2xl text-trinet-orange">Unlimited</div>
-              <div class="text-xs sm:text-sm text-slate-500 font-medium">Tanpa FUP / Kuota</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-trinet-orange dark:text-amber-400">Unlimited</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Tanpa FUP / Kuota</div>
             </div>
             <div>
-              <div class="font-display font-extrabold text-xl sm:text-2xl text-trinet-green">24/7</div>
-              <div class="text-xs sm:text-sm text-slate-500 font-medium">Support Teknisi Lokal</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-trinet-green dark:text-emerald-400">24/7</div>
+              <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Support Teknisi Lokal</div>
             </div>
           </div>
         </div>
@@ -177,53 +207,53 @@
         <div class="lg:col-span-5">
           <div class="relative mx-auto max-w-md">
             <!-- Efek Cahaya di Belakang Kartu -->
-            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-trinet-blue via-trinet-amber to-trinet-green opacity-20 blur-xl"></div>
+            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-trinet-blue via-trinet-amber to-trinet-green opacity-20 dark:opacity-30 blur-xl"></div>
             
-            <div class="relative bg-white/95 backdrop-blur-sm border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-soft">
+            <div class="relative bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-soft transition-colors duration-300">
               <!-- Showcase Logo TRI.NET -->
-              <div class="flex flex-col items-center text-center pb-6 border-b border-slate-100">
-                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-blue-100 p-4 flex items-center justify-center shadow-inner mb-4">
+              <div class="flex flex-col items-center text-center pb-6 border-b border-slate-100 dark:border-slate-800">
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-gradient-to-b from-sky-50 to-white dark:from-slate-800 dark:to-slate-800/80 border border-blue-100 dark:border-slate-700 p-4 flex items-center justify-center shadow-inner mb-4">
                   <img 
                     src="logo.png" 
                     alt="Logo Resmi TRI.NET" 
                     class="w-full h-full object-contain drop-shadow-md"
                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                   />
-                  <div class="hidden flex flex-col items-center text-trinet-blue">
+                  <div class="hidden flex flex-col items-center text-trinet-blue dark:text-sky-400">
                     <i data-lucide="radio-tower" class="w-16 h-16 mb-1"></i>
                     <span class="font-display font-extrabold text-xl">TRI.NET</span>
                   </div>
                 </div>
-                <h2 class="font-display font-bold text-lg text-slate-900">PT TEKNOLOGI RADIANSI INFORMASI</h2>
-                <p class="text-xs font-semibold text-trinet-orange mt-1">"Menjangkau yang belum terjangkau"</p>
+                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">PT TEKNOLOGI RADIANSI INFORMASI</h2>
+                <p class="text-xs font-semibold text-trinet-orange dark:text-amber-400 mt-1">"Menjangkau yang belum terjangkau"</p>
               </div>
 
               <!-- Info Layanan Unggulan -->
               <div class="pt-5 space-y-3">
-                <div class="flex items-center justify-between p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60">
                   <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-trinet-blue text-white flex items-center justify-center">
                       <i data-lucide="home" class="w-4 h-4"></i>
                     </div>
                     <div>
-                      <div class="text-xs text-slate-500">WiFi Rumahan</div>
-                      <div class="text-sm font-bold text-slate-800">Mulai Rp 150.000 / bln</div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">WiFi Rumahan</div>
+                      <div class="text-sm font-bold text-slate-800 dark:text-slate-100">Mulai Rp 150.000 / bln</div>
                     </div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-trinet-green">Unlimited</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-trinet-green dark:text-emerald-300">Unlimited</span>
                 </div>
 
-                <div class="flex items-center justify-between p-3 rounded-xl bg-orange-50/70 border border-orange-100">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-orange-50/70 dark:bg-orange-950/40 border border-orange-100 dark:border-orange-900/50">
                   <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-trinet-orange text-white flex items-center justify-center">
                       <i data-lucide="ticket" class="w-4 h-4"></i>
                     </div>
                     <div>
-                      <div class="text-xs text-slate-500">Voucher Hotspot Online</div>
-                      <div class="text-sm font-bold text-slate-800">Mulai Rp 5.000 / 24 Jam</div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">Voucher Hotspot Online</div>
+                      <div class="text-sm font-bold text-slate-800 dark:text-slate-100">Mulai Rp 5.000 / 24 Jam</div>
                     </div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-100 text-trinet-orange">Instan</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-100 dark:bg-orange-500/20 text-trinet-orange dark:text-orange-300">Instan</span>
                 </div>
               </div>
             </div>
@@ -235,41 +265,41 @@
   </section>
 
   <!-- ==================== 3. TENTANG PERUSAHAAN ==================== -->
-  <section id="tentang" class="py-20 bg-white border-y border-slate-100">
+  <section id="tentang" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <div class="lg:col-span-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 text-trinet-orange text-xs font-bold uppercase tracking-wider mb-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 dark:bg-orange-500/15 text-trinet-orange dark:text-orange-300 text-xs font-bold uppercase tracking-wider mb-4">
             Tentang Perusahaan
           </div>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight mb-5">
-            Menghadirkan Akses Digital Merata Bersama <span class="text-trinet-blue">TRI.NET</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white leading-tight mb-5">
+            Menghadirkan Akses Digital Merata Bersama <span class="text-trinet-blue dark:text-sky-400">TRI.NET</span>
           </h2>
-          <p class="text-slate-600 leading-relaxed mb-4">
-            <strong>PT Teknologi Radiansi Informasi</strong> hadir dengan merek layanan <strong>TRI.NET</strong> sebagai penyedia jasa internet (ISP) yang berfokus pada pemerataan akses konektivitas berkualitas tinggi.
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            <strong class="text-slate-900 dark:text-white">PT Teknologi Radiansi Informasi</strong> hadir dengan merek layanan <strong class="text-slate-900 dark:text-white">TRI.NET</strong> sebagai penyedia jasa internet (ISP) yang berfokus pada pemerataan akses konektivitas berkualitas tinggi.
           </p>
-          <p class="text-slate-600 leading-relaxed mb-6">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
             Berangkat dari semangat tagline <em>"Menjangkau yang belum terjangkau"</em>, kami membangun jaringan distribusi fiber optik dan pemancar nirkabel berkapasitas tinggi untuk melayani kawasan perumahan, desa berkembang, pusat UMKM, hingga institusi pendidikan yang membutuhkan koneksi stabil dan terjangkau.
           </p>
 
           <!-- Visi & Misi Ringkas -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
-              <div class="w-10 h-10 rounded-xl bg-blue-100 text-trinet-blue flex items-center justify-center mb-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/80">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-500/20 text-trinet-blue dark:text-sky-400 flex items-center justify-center mb-3">
                 <i data-lucide="compass" class="w-5 h-5"></i>
               </div>
-              <h3 class="font-display font-bold text-base text-slate-900 mb-1">Visi Kami</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1">Visi Kami</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Menjadi penyedia layanan internet terpercaya yang menghubungkan seluruh lapisan masyarakat tanpa batas wilayah.
               </p>
             </div>
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
-              <div class="w-10 h-10 rounded-xl bg-amber-100 text-trinet-orange flex items-center justify-center mb-3">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/80">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-trinet-orange dark:text-amber-400 flex items-center justify-center mb-3">
                 <i data-lucide="rocket" class="w-5 h-5"></i>
               </div>
-              <h3 class="font-display font-bold text-base text-slate-900 mb-1">Misi Kami</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1">Misi Kami</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Memberikan layanan internet cepat, stabil, harga transparan, serta dukungan teknis yang responsif dan ramah.
               </p>
             </div>
@@ -287,7 +317,7 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-3xl bg-slate-900 text-white shadow-lg">
+            <div class="p-6 rounded-3xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-800 dark:border-slate-700 shadow-lg">
               <i data-lucide="shield-check" class="w-8 h-8 text-amber-400 mb-4"></i>
               <h3 class="font-display font-bold text-lg mb-2">Koneksi Aman & Terkelola</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
@@ -295,18 +325,18 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-3xl bg-amber-50 border border-amber-200/80 text-slate-800">
-              <i data-lucide="wallet" class="w-8 h-8 text-trinet-orange mb-4"></i>
-              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Harga Terjangkau & Jelas</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
+            <div class="p-6 rounded-3xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-slate-800 dark:text-slate-100">
+              <i data-lucide="wallet" class="w-8 h-8 text-trinet-orange dark:text-amber-400 mb-4"></i>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Harga Terjangkau & Jelas</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Tersedia pilihan Voucher WiFi mulai Rp 5.000 maupun WiFi Rumahan bulanan tetap mulai Rp 150.000.
               </p>
             </div>
 
-            <div class="p-6 rounded-3xl bg-emerald-50 border border-emerald-200/80 text-slate-800">
-              <i data-lucide="users" class="w-8 h-8 text-trinet-green mb-4"></i>
-              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Layanan Pelanggan Cepat</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
+            <div class="p-6 rounded-3xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 text-slate-800 dark:text-slate-100">
+              <i data-lucide="users" class="w-8 h-8 text-trinet-green dark:text-emerald-400 mb-4"></i>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Layanan Pelanggan Cepat</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Tim teknisi lapangan siap siaga membantu pemasangan baru maupun penanganan kendala teknis dengan cepat.
               </p>
             </div>
@@ -318,19 +348,19 @@
   </section>
 
   <!-- ==================== 4. LAYANAN VOUCHER WIFI ONLINE ==================== -->
-  <section id="voucher" class="py-20 bg-gradient-to-b from-slate-50 to-orange-50/40 border-b border-slate-200/70">
+  <section id="voucher" class="py-20 bg-gradient-to-b from-slate-50 to-orange-50/40 dark:from-slate-950 dark:to-slate-900 border-b border-slate-200/70 dark:border-slate-800 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Header Section Voucher -->
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 text-trinet-orange text-xs font-bold uppercase tracking-wider mb-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 dark:bg-orange-500/20 text-trinet-orange dark:text-orange-300 text-xs font-bold uppercase tracking-wider mb-3">
           <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
           <span>Hotspot & Voucher TRI.NET</span>
         </div>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-4">
           Beli Voucher WiFi Online Praktis & Cepat
         </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
           Tersedia akses hotspot TRI.NET di berbagai titik strategis. Pilih durasi voucher sesuai kebutuhan Anda dan pesan langsung secara online.
         </p>
       </div>
@@ -339,25 +369,25 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <!-- Voucher 1: Harian -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-trinet-sky">Paket Harian</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 dark:bg-sky-500/15 text-trinet-sky dark:text-sky-300">Paket Harian</span>
               <i data-lucide="clock" class="w-5 h-5 text-slate-400"></i>
             </div>
-            <h3 class="font-display font-bold text-xl text-slate-900">Voucher 24 Jam</h3>
-            <p class="text-xs text-slate-500 mt-1">Aktif 1 Hari penuh, kuota unlimited untuk 1 perangkat.</p>
-            <div class="my-5 pb-4 border-b border-slate-100">
-              <span class="text-xs font-semibold text-slate-500">Rp</span>
-              <span class="font-display font-extrabold text-3xl text-slate-900">5.000</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Voucher 24 Jam</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Aktif 1 Hari penuh, kuota unlimited untuk 1 perangkat.</p>
+            <div class="my-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rp</span>
+              <span class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">5.000</span>
             </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6">
               <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Masa aktif 24 Jam Nonstop</span>
               </li>
               <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Kuota Unlimited Tanpa Batas</span>
               </li>
             </ul>
@@ -372,25 +402,25 @@
         </div>
 
         <!-- Voucher 2: 3 Hari -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-trinet-blue">Paket Hemat</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-500/15 text-trinet-blue dark:text-blue-300">Paket Hemat</span>
               <i data-lucide="calendar-days" class="w-5 h-5 text-slate-400"></i>
             </div>
-            <h3 class="font-display font-bold text-xl text-slate-900">Voucher 3 Hari</h3>
-            <p class="text-xs text-slate-500 mt-1">Cocok untuk kebutuhan akhir pekan, tugas, atau streaming.</p>
-            <div class="my-5 pb-4 border-b border-slate-100">
-              <span class="text-xs font-semibold text-slate-500">Rp</span>
-              <span class="font-display font-extrabold text-3xl text-slate-900">12.000</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Voucher 3 Hari</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cocok untuk kebutuhan akhir pekan, tugas, atau streaming.</p>
+            <div class="my-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rp</span>
+              <span class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">12.000</span>
             </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6">
               <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Masa aktif 3 Hari (72 Jam)</span>
               </li>
               <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Koneksi Stabil & Low Latency</span>
               </li>
             </ul>
@@ -405,22 +435,22 @@
         </div>
 
         <!-- Voucher 3: Mingguan -->
-        <div class="bg-white rounded-3xl border-2 border-trinet-orange p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between relative">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-trinet-orange p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between relative">
           <div class="absolute -top-3 right-5">
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-trinet-orange text-white shadow-sm">Terlaris</span>
           </div>
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-trinet-orange">Paket Mingguan</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-500/20 text-trinet-orange dark:text-orange-300">Paket Mingguan</span>
               <i data-lucide="zap" class="w-5 h-5 text-trinet-orange"></i>
             </div>
-            <h3 class="font-display font-bold text-xl text-slate-900">Voucher 7 Hari</h3>
-            <p class="text-xs text-slate-500 mt-1">Internetan seminggu penuh tanpa khawatir kehabisan kuota.</p>
-            <div class="my-5 pb-4 border-b border-slate-100">
-              <span class="text-xs font-semibold text-slate-500">Rp</span>
-              <span class="font-display font-extrabold text-3xl text-slate-900">20.000</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Voucher 7 Hari</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Internetan seminggu penuh tanpa khawatir kehabisan kuota.</p>
+            <div class="my-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rp</span>
+              <span class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">20.000</span>
             </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6">
               <li class="flex items-center gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-trinet-orange shrink-0"></i>
                 <span>Masa aktif 7 Hari Penuh</span>
@@ -441,25 +471,25 @@
         </div>
 
         <!-- Voucher 4: Bulanan Personal -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-trinet-green">Voucher 30 Hari</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-500/15 text-trinet-green dark:text-emerald-300">Voucher 30 Hari</span>
               <i data-lucide="smartphone" class="w-5 h-5 text-slate-400"></i>
             </div>
-            <h3 class="font-display font-bold text-xl text-slate-900">Voucher 1 Bulan</h3>
-            <p class="text-xs text-slate-500 mt-1">Solusi hemat untuk pengguna personal (HP/Laptop) di area hotspot.</p>
-            <div class="my-5 pb-4 border-b border-slate-100">
-              <span class="text-xs font-semibold text-slate-500">Rp</span>
-              <span class="font-display font-extrabold text-3xl text-slate-900">50.000</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Voucher 1 Bulan</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Solusi hemat untuk pengguna personal (HP/Laptop) di area hotspot.</p>
+            <div class="my-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rp</span>
+              <span class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">50.000</span>
             </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6">
               <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Masa aktif 30 Hari (1 Device)</span>
               </li>
               <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Unlimited 24 Jam Tanpa FUP</span>
               </li>
             </ul>
@@ -478,18 +508,18 @@
   </section>
 
   <!-- ==================== 5. PAKET LAYANAN WIFI RUMAHAN (PRICING) ==================== -->
-  <section id="paket" class="py-20 bg-slate-50">
+  <section id="paket" class="py-20 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Header Section Paket -->
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100/80 text-trinet-blue text-xs font-bold uppercase tracking-wider mb-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100/80 dark:bg-blue-500/20 text-trinet-blue dark:text-sky-300 text-xs font-bold uppercase tracking-wider mb-3">
           Berlangganan WiFi Bulanan
         </div>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-4">
           Paket WiFi Rumahan Mulai Rp 150.000 / Bulan
         </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
           Pasang jaringan WiFi khusus di rumah atau tempat usaha Anda. Bebas batasan kuota (Unlimited) dengan tarif bulanan tetap dan terjangkau.
         </p>
       </div>
@@ -498,7 +528,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
         
         <!-- Paket 1: Home Hemat Rp 150.000/bulan -->
-        <div class="relative flex flex-col justify-between bg-white rounded-3xl border-2 border-trinet-blue p-7 sm:p-8 shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
+        <div class="relative flex flex-col justify-between bg-white dark:bg-slate-900 rounded-3xl border-2 border-trinet-blue p-7 sm:p-8 shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
           <div class="absolute -top-3.5 left-6">
             <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-trinet-blue text-white shadow-sm">
               Paket Ekonomis
@@ -506,36 +536,36 @@
           </div>
           <div>
             <div class="flex items-center justify-between mb-4 mt-1">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-trinet-sky">WiFi Rumahan</span>
-              <i data-lucide="home" class="w-5 h-5 text-trinet-blue"></i>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 dark:bg-sky-500/15 text-trinet-sky dark:text-sky-300">WiFi Rumahan</span>
+              <i data-lucide="home" class="w-5 h-5 text-trinet-blue dark:text-sky-400"></i>
             </div>
-            <h3 class="font-display font-bold text-2xl text-slate-900">Home Hemat</h3>
-            <p class="text-sm text-slate-500 mt-1">Pilihan paling ekonomis untuk kebutuhan internet keluarga, belajar & sosial media.</p>
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Home Hemat</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pilihan paling ekonomis untuk kebutuhan internet keluarga, belajar & sosial media.</p>
             
-            <div class="my-6 pb-6 border-b border-slate-100">
+            <div class="my-6 pb-6 border-b border-slate-100 dark:border-slate-800">
               <div class="flex items-baseline gap-1">
-                <span class="text-sm font-semibold text-slate-500">Rp</span>
-                <span class="font-display font-extrabold text-4xl text-slate-900">150.000</span>
-                <span class="text-sm text-slate-500">/bulan</span>
+                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Rp</span>
+                <span class="font-display font-extrabold text-4xl text-slate-900 dark:text-white">150.000</span>
+                <span class="text-sm text-slate-500 dark:text-slate-400">/bulan</span>
               </div>
-              <p class="text-xs text-trinet-green font-semibold mt-1.5">✓ Gratis Peminjaman Modem WiFi</p>
+              <p class="text-xs text-trinet-green dark:text-emerald-400 font-semibold mt-1.5">✓ Gratis Peminjaman Modem WiFi</p>
             </div>
 
-            <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
+            <ul class="space-y-3.5 text-sm text-slate-600 dark:text-slate-300 mb-8">
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-blue shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-blue dark:text-sky-400 shrink-0"></i>
                 <span>WiFi Khusus Keluarga di Rumah</span>
               </li>
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-blue shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-blue dark:text-sky-400 shrink-0"></i>
                 <span><strong>100% Unlimited</strong> Tanpa FUP</span>
               </li>
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-blue shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-blue dark:text-sky-400 shrink-0"></i>
                 <span>Stabil untuk Streaming & Belajar Daring</span>
               </li>
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-blue shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-blue dark:text-sky-400 shrink-0"></i>
                 <span>Dukungan Teknisi Lokal 24/7</span>
               </li>
             </ul>
@@ -607,39 +637,39 @@
         </div>
 
         <!-- Paket 3: Business / UMKM -->
-        <div class="flex flex-col justify-between bg-white rounded-3xl border border-slate-200 p-7 sm:p-8 shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
+        <div class="flex flex-col justify-between bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 sm:p-8 shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-trinet-green">UMKM & Perkantoran</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-500/15 text-trinet-green dark:text-emerald-300">UMKM & Perkantoran</span>
               <i data-lucide="building-2" class="w-5 h-5 text-slate-400"></i>
             </div>
-            <h3 class="font-display font-bold text-2xl text-slate-900">Bisnis & Usaha</h3>
-            <p class="text-sm text-slate-500 mt-1">Performa maksimal untuk kantor, kafe, sekolah, dan operasional bisnis.</p>
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Bisnis & Usaha</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Performa maksimal untuk kantor, kafe, sekolah, dan operasional bisnis.</p>
             
-            <div class="my-6 pb-6 border-b border-slate-100">
+            <div class="my-6 pb-6 border-b border-slate-100 dark:border-slate-800">
               <div class="flex items-baseline gap-1">
-                <span class="text-sm font-semibold text-slate-500">Rp</span>
-                <span class="font-display font-extrabold text-4xl text-slate-900">400.000</span>
-                <span class="text-sm text-slate-500">/bulan</span>
+                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Rp</span>
+                <span class="font-display font-extrabold text-4xl text-slate-900 dark:text-white">400.000</span>
+                <span class="text-sm text-slate-500 dark:text-slate-400">/bulan</span>
               </div>
-              <p class="text-xs text-trinet-green font-semibold mt-1.5">✓ Gratis Instalasi & Dukungan SLA</p>
+              <p class="text-xs text-trinet-green dark:text-emerald-400 font-semibold mt-1.5">✓ Gratis Instalasi & Dukungan SLA</p>
             </div>
 
-            <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
+            <ul class="space-y-3.5 text-sm text-slate-600 dark:text-slate-300 mb-8">
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Kapasitas Besar & Stabil Multi-User</span>
               </li>
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Bandwidth Simetris Upload & Download</span>
               </li>
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Dukungan Konfigurasi Jaringan Lokal</span>
               </li>
               <li class="flex items-center gap-3">
-                <i data-lucide="check" class="w-4 h-4 text-trinet-green shrink-0"></i>
+                <i data-lucide="check" class="w-4 h-4 text-trinet-green dark:text-emerald-400 shrink-0"></i>
                 <span>Teknisi Siaga & Monitoring 24 Jam</span>
               </li>
             </ul>
@@ -648,7 +678,7 @@
           <button 
             type="button"
             onclick="pilihPaket('Paket Bisnis & Usaha - Rp 400.000/bln')" 
-            class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-trinet-blue bg-blue-50 hover:bg-trinet-blue hover:text-white border border-blue-200 transition-colors flex items-center justify-center gap-2">
+            class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-trinet-blue dark:text-sky-300 bg-blue-50 dark:bg-blue-500/15 hover:bg-trinet-blue hover:text-white border border-blue-200 dark:border-blue-800 transition-colors flex items-center justify-center gap-2">
             <span>Pilih Paket Bisnis</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
@@ -657,20 +687,20 @@
       </div>
 
       <!-- Catatan Layanan Khusus Korporat / Dedicated -->
-      <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
         <div class="flex items-start sm:items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-trinet-blue flex items-center justify-center shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/15 text-trinet-blue dark:text-sky-400 flex items-center justify-center shrink-0">
             <i data-lucide="server" class="w-6 h-6"></i>
           </div>
           <div>
-            <h4 class="font-display font-bold text-lg text-slate-900">Butuh Bandwidth Dedicated (1:1) atau Kemitraan RT/RW Net & Desa Digital?</h4>
-            <p class="text-sm text-slate-600 mt-0.5">Kami menyediakan solusi Metro-E, Dedicated Internet, dan pembangunan infrastruktur jaringan khusus instansi.</p>
+            <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Butuh Bandwidth Dedicated (1:1) atau Kemitraan RT/RW Net & Desa Digital?</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">Kami menyediakan solusi Metro-E, Dedicated Internet, dan pembangunan infrastruktur jaringan khusus instansi.</p>
           </div>
         </div>
         <button 
           type="button"
           onclick="pilihPaket('Layanan Dedicated / Kemitraan Korporat')" 
-          class="w-full md:w-auto shrink-0 px-6 py-3 rounded-xl font-bold text-sm text-white bg-slate-900 hover:bg-slate-800 transition-colors">
+          class="w-full md:w-auto shrink-0 px-6 py-3 rounded-xl font-bold text-sm text-white bg-slate-900 dark:bg-trinet-blue hover:bg-slate-800 dark:hover:bg-blue-700 transition-colors">
           Konsultasi Korporat
         </button>
       </div>
@@ -679,61 +709,61 @@
   </section>
 
   <!-- ==================== 5. KEUNGGULAN & JANGKAUAN ==================== -->
-  <section id="keunggulan" class="py-20 bg-white border-t border-slate-100">
+  <section id="keunggulan" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-trinet-green text-xs font-bold uppercase tracking-wider mb-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-trinet-green dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
           Mengapa Memilih TRI.NET
         </div>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mb-4">
           Solusi Konektivitas Andal untuk Setiap Sudut Wilayah
         </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
           Kombinasi teknologi modern dan dedikasi tim lapangan memastikan pengalaman berinternet Anda selalu lancar.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Fitur 1 -->
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-card transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-trinet-blue flex items-center justify-center mb-5">
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/80 hover:bg-white dark:hover:bg-slate-800 hover:shadow-card transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-500/20 text-trinet-blue dark:text-sky-400 flex items-center justify-center mb-5">
             <i data-lucide="map-pin-check-inside" class="w-6 h-6"></i>
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Menjangkau Area Rural</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Menjangkau Area Rural</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Fokus memperluas jaringan ke wilayah kecamatan, desa, dan kawasan perumahan yang belum terlayani provider besar.
           </p>
         </div>
 
         <!-- Fitur 2 -->
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-card transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-trinet-orange flex items-center justify-center mb-5">
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/80 hover:bg-white dark:hover:bg-slate-800 hover:shadow-card transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-trinet-orange dark:text-amber-400 flex items-center justify-center mb-5">
             <i data-lucide="gauge" class="w-6 h-6"></i>
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Koneksi Stabil & Cepat</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Koneksi Stabil & Cepat</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Routing jaringan teroptimasi ke server lokal maupun internasional untuk latensi rendah saat meeting dan gaming.
           </p>
         </div>
 
         <!-- Fitur 3 -->
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-card transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-trinet-green flex items-center justify-center mb-5">
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/80 hover:bg-white dark:hover:bg-slate-800 hover:shadow-card transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-trinet-green dark:text-emerald-400 flex items-center justify-center mb-5">
             <i data-lucide="infinity" class="w-6 h-6"></i>
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Tanpa Batasan Kuota</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Tanpa Batasan Kuota</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Nikmati akses internet sepuasnya 24 jam penuh tanpa khawatir kecepatan turun di akhir bulan (True Unlimited).
           </p>
         </div>
 
         <!-- Fitur 4 -->
-        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-card transition-all">
-          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-trinet-sky flex items-center justify-center mb-5">
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/80 hover:bg-white dark:hover:bg-slate-800 hover:shadow-card transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-trinet-sky dark:text-sky-400 flex items-center justify-center mb-5">
             <i data-lucide="headset" class="w-6 h-6"></i>
           </div>
-          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Teknisi Lokal Responsif</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Teknisi Lokal Responsif</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Tim teknis lapangan kami siap membantu proses instalasi cepat serta pemeliharaan jaringan secara berkala.
           </p>
         </div>
@@ -788,9 +818,9 @@
 
         <!-- Kartu Formulir Interaktif -->
         <div class="lg:col-span-7">
-          <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-            <h3 class="font-display font-bold text-2xl text-slate-900 mb-1">Formulir Pemasangan / Cek Jangkauan</h3>
-            <p class="text-sm text-slate-500 mb-6">Data Anda aman dan langsung terhubung ke layanan pelanggan resmi TRI.NET.</p>
+          <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-transparent dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl transition-colors duration-300">
+            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-1">Formulir Pemasangan / Cek Jangkauan</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Data Anda aman dan langsung terhubung ke layanan pelanggan resmi TRI.NET.</p>
 
             <!-- Kotak Pesan Notifikasi (Pengganti alert) -->
             <div id="form-feedback" class="hidden mb-6 p-4 rounded-2xl text-sm font-medium"></div>
@@ -798,35 +828,35 @@
             <form id="registration-form" class="space-y-5" novalidate>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap *</label>
+                  <label for="nama" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap *</label>
                   <input 
                     type="text" 
                     id="nama" 
                     name="nama" 
                     required
                     placeholder="Contoh: Budi Santoso"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
                   />
                 </div>
                 <div>
-                  <label for="whatsapp" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor WhatsApp Aktif *</label>
+                  <label for="whatsapp" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Aktif *</label>
                   <input 
                     type="tel" 
                     id="whatsapp" 
                     name="whatsapp" 
                     required
                     placeholder="Contoh: 081234567890"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label for="paket-pilihan" class="block text-sm font-semibold text-slate-700 mb-1.5">Pilihan Paket Layanan *</label>
+                <label for="paket-pilihan" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pilihan Paket Layanan *</label>
                 <select 
                   id="paket-pilihan" 
                   name="paket"
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
                 >
                   <option value="WiFi Rumahan Home Hemat - Rp 150.000/bln" selected>WiFi Rumahan Home Hemat — Rp 150.000 / bulan</option>
                   <option value="WiFi Rumahan Home Keluarga Pro - Rp 250.000/bln">WiFi Rumahan Home Keluarga Pro — Rp 250.000 / bulan</option>
@@ -837,14 +867,14 @@
               </div>
 
               <div>
-                <label for="alamat" class="block text-sm font-semibold text-slate-700 mb-1.5">Alamat Lengkap / Desa / Kecamatan *</label>
+                <label for="alamat" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Alamat Lengkap / Desa / Kecamatan *</label>
                 <textarea 
                   id="alamat" 
                   name="alamat" 
                   rows="3" 
                   required
                   placeholder="Tuliskan nama jalan, RT/RW, Desa/Kelurahan, dan Kecamatan lokasi pemasangan..."
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
                 ></textarea>
               </div>
 
@@ -961,6 +991,18 @@
   <script>
     // Inisialisasi ikon Lucide
     lucide.createIcons();
+
+    // Fungsi Toggle Mode Siang / Malam
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        localStorage.setItem('trinet-theme', 'light');
+      } else {
+        htmlEl.classList.add('dark');
+        localStorage.setItem('trinet-theme', 'dark');
+      }
+    }
 
     // Nomor WhatsApp Resmi Admin / Perusahaan TRI.NET
     const NOMOR_WHATSAPP_ADMIN = '628211776352';
