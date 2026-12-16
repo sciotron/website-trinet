@@ -54,6 +54,23 @@
       document.documentElement.classList.remove('dark');
     }
   </script>
+
+  <!-- Gaya Animasi Kursor Typewriter -->
+  <style>
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background-color: #EA580C;
+      margin-left: 3px;
+      vertical-align: baseline;
+      animation: blinkCursor 0.8s infinite;
+    }
+  </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden transition-colors duration-300">
 
@@ -150,12 +167,15 @@
   </header>
 
   <!-- ==================== 2. HERO SECTION ==================== -->
-  <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-white via-sky-50/60 to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-12 pb-20 lg:pt-20 lg:pb-28 transition-colors duration-300">
+  <section id="beranda" class="scroll-mt-20 min-h-[calc(100vh-5rem)] flex items-center relative overflow-hidden bg-gradient-to-b from-white via-sky-50/60 to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-12 lg:py-16 transition-colors duration-300">
+    <!-- Canvas Animasi Jaringan Internet Bergerak -->
+    <canvas id="network-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-0 opacity-85"></canvas>
+
     <!-- Dekorasi Latar Belakang Abstrak -->
     <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500/10 dark:bg-blue-500/15 blur-3xl"></div>
     <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-amber-500/10 dark:bg-amber-500/10 blur-3xl"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         
         <!-- Konten Kiri Hero -->
@@ -166,8 +186,9 @@
             <span>Tagline Resmi: "Menjangkau yang belum terjangkau"</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
-            Koneksi Internet Cepat & Stabil Hingga ke <span class="text-transparent bg-clip-text bg-gradient-to-r from-trinet-blue via-trinet-sky to-trinet-orange dark:from-sky-400 dark:via-cyan-300 dark:to-amber-400">Pelosok Negeri</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
+            Koneksi Internet Cepat & Stabil Hingga ke <br class="hidden sm:inline" />
+            <span id="typewriter-text" class="text-transparent bg-clip-text bg-gradient-to-r from-trinet-blue via-trinet-sky to-trinet-orange dark:from-sky-400 dark:via-cyan-300 dark:to-amber-400">Pelosok Negeri</span><span class="typewriter-cursor"></span>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
@@ -265,8 +286,8 @@
   </section>
 
   <!-- ==================== 3. TENTANG PERUSAHAAN ==================== -->
-  <section id="tentang" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="tentang" class="scroll-mt-20 min-h-[calc(100vh-5rem)] flex items-center py-16 lg:py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 transition-colors duration-300">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <div class="lg:col-span-6">
@@ -348,8 +369,8 @@
   </section>
 
   <!-- ==================== 4. LAYANAN VOUCHER WIFI ONLINE ==================== -->
-  <section id="voucher" class="py-20 bg-gradient-to-b from-slate-50 to-orange-50/40 dark:from-slate-950 dark:to-slate-900 border-b border-slate-200/70 dark:border-slate-800 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="voucher" class="scroll-mt-20 min-h-[calc(100vh-5rem)] flex items-center py-16 lg:py-20 bg-gradient-to-b from-slate-50 to-orange-50/40 dark:from-slate-950 dark:to-slate-900 border-b border-slate-200/70 dark:border-slate-800 transition-colors duration-300">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Header Section Voucher -->
       <div class="text-center max-w-3xl mx-auto mb-14">
@@ -508,8 +529,8 @@
   </section>
 
   <!-- ==================== 5. PAKET LAYANAN WIFI RUMAHAN (PRICING) ==================== -->
-  <section id="paket" class="py-20 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="paket" class="scroll-mt-20 min-h-[calc(100vh-5rem)] flex items-center py-16 lg:py-20 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Header Section Paket -->
       <div class="text-center max-w-3xl mx-auto mb-14">
@@ -709,8 +730,8 @@
   </section>
 
   <!-- ==================== 5. KEUNGGULAN & JANGKAUAN ==================== -->
-  <section id="keunggulan" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="keunggulan" class="scroll-mt-20 min-h-[calc(100vh-5rem)] flex items-center py-16 lg:py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 transition-colors duration-300">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-trinet-green dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
           Mengapa Memilih TRI.NET
@@ -772,10 +793,10 @@
   </section>
 
   <!-- ==================== 6. FORMULIR CEK JANGKAUAN & PENDAFTARAN ==================== -->
-  <section id="daftar" class="py-20 bg-gradient-to-br from-trinet-dark via-slate-900 to-blue-950 text-white relative overflow-hidden">
+  <section id="daftar" class="scroll-mt-20 min-h-[calc(100vh-5rem)] flex items-center py-16 lg:py-20 bg-gradient-to-br from-trinet-dark via-slate-900 to-blue-950 text-white relative overflow-hidden">
     <div class="pointer-events-none absolute right-0 bottom-0 w-96 h-96 bg-trinet-blue/20 rounded-full blur-3xl"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <!-- Informasi Kontak & Langkah Pemasangan -->
@@ -826,66 +847,64 @@
             <div id="form-feedback" class="hidden mb-6 p-4 rounded-2xl text-sm font-medium"></div>
 
             <form id="registration-form" class="space-y-5" novalidate>
+              <div>
+                <label for="nama" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap *</label>
+                <input 
+                  type="text" 
+                  id="nama" 
+                  name="nama" 
+                  required 
+                  placeholder="Contoh: Budi Santoso" 
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-trinet-blue transition-all"
+                />
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="nama" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap *</label>
-                  <input 
-                    type="text" 
-                    id="nama" 
-                    name="nama" 
-                    required
-                    placeholder="Contoh: Budi Santoso"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
-                  />
-                </div>
-                <div>
-                  <label for="whatsapp" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Aktif *</label>
+                  <label for="whatsapp" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp *</label>
                   <input 
                     type="tel" 
                     id="whatsapp" 
                     name="whatsapp" 
-                    required
-                    placeholder="Contoh: 081234567890"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
+                    required 
+                    placeholder="Contoh: 08211776352" 
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-trinet-blue transition-all"
                   />
+                </div>
+
+                <div>
+                  <label for="paket-pilihan" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pilihan Paket</label>
+                  <select 
+                    id="paket-pilihan" 
+                    name="paket-pilihan" 
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-trinet-blue transition-all"
+                  >
+                    <option value="WiFi Rumahan Home Hemat - Rp 150.000/bln">WiFi Rumahan Home Hemat - Rp 150.000/bln</option>
+                    <option value="WiFi Rumahan Home Keluarga Pro - Rp 250.000/bln">WiFi Rumahan Home Keluarga Pro - Rp 250.000/bln</option>
+                    <option value="Paket Bisnis & Usaha - Rp 400.000/bln">Paket Bisnis & Usaha - Rp 400.000/bln</option>
+                    <option value="Layanan Dedicated / Kemitraan Korporat">Layanan Dedicated / Kemitraan Korporat</option>
+                  </select>
                 </div>
               </div>
 
               <div>
-                <label for="paket-pilihan" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pilihan Paket Layanan *</label>
-                <select 
-                  id="paket-pilihan" 
-                  name="paket"
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
-                >
-                  <option value="WiFi Rumahan Home Hemat - Rp 150.000/bln" selected>WiFi Rumahan Home Hemat — Rp 150.000 / bulan</option>
-                  <option value="WiFi Rumahan Home Keluarga Pro - Rp 250.000/bln">WiFi Rumahan Home Keluarga Pro — Rp 250.000 / bulan</option>
-                  <option value="Paket Bisnis & Usaha - Rp 400.000/bln">Paket Bisnis & Usaha — Rp 400.000 / bulan</option>
-                  <option value="Layanan Dedicated / Kemitraan Korporat">Layanan Dedicated / Kemitraan Korporat</option>
-                  <option value="Cek Jangkauan Area Terlebih Dahulu">Cek Jangkauan Area Terlebih Dahulu</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="alamat" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Alamat Lengkap / Desa / Kecamatan *</label>
+                <label for="alamat" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Alamat Lengkap Pemasangan *</label>
                 <textarea 
                   id="alamat" 
                   name="alamat" 
                   rows="3" 
-                  required
-                  placeholder="Tuliskan nama jalan, RT/RW, Desa/Kelurahan, dan Kecamatan lokasi pemasangan..."
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-trinet-blue focus:border-trinet-blue transition-all"
+                  required 
+                  placeholder="Tulis nama jalan, RT/RW, Desa/Kelurahan, dan Kecamatan..." 
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-trinet-blue transition-all"
                 ></textarea>
               </div>
 
-              <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                <button 
-                  type="submit" 
-                  class="flex-1 py-4 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-trinet-green to-emerald-600 hover:from-green-700 hover:to-emerald-700 shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
-                  <i data-lucide="send" class="w-5 h-5"></i>
-                  <span>Kirim Pendaftaran via WhatsApp</span>
-                </button>
-              </div>
+              <button 
+                type="submit" 
+                class="w-full py-4 px-6 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-trinet-blue to-trinet-sky hover:from-blue-700 hover:to-sky-700 shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2.5">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                <span>Kirim Pendaftaran via WhatsApp</span>
+              </button>
             </form>
           </div>
         </div>
@@ -894,103 +913,237 @@
     </div>
   </section>
 
-  <!-- ==================== 7. FOOTER LENGKAP ==================== -->
-  <footer class="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800/80 pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
         
-        <!-- Kolom Identitas Perusahaan -->
-        <div class="lg:col-span-5">
+        <!-- Brand Footer -->
+        <div class="md:col-span-5">
           <div class="flex items-center gap-3 mb-4">
-            <div class="h-14 w-auto flex items-center justify-center">
-              <img 
-                src="logo.png" 
-                alt="Logo TRI.NET" 
-                class="h-14 w-auto object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              />
-              <i data-lucide="wifi" class="hidden w-8 h-8 text-trinet-blue"></i>
-            </div>
+            <img 
+              src="logo.png" 
+              alt="Logo TRI.NET" 
+              class="h-12 w-auto object-contain"
+              onerror="this.style.display='none';"
+            />
             <div>
               <div class="font-display font-extrabold text-2xl leading-none">
-                <span class="text-sky-400">TRI</span><span class="text-amber-400">.</span><span class="text-orange-500">NET</span>
+                <span class="text-sky-400">TRI</span><span class="text-amber-500">.</span><span class="text-trinet-orange">NET</span>
               </div>
-              <div class="text-xs text-slate-400 mt-1">PT TEKNOLOGI RADIANSI INFORMASI</div>
+              <div class="text-xs text-slate-400 mt-1">PT Teknologi Radiansi Informasi</div>
             </div>
           </div>
-          <p class="text-sm text-amber-400 font-semibold italic mb-3">
-            "Menjangkau yang belum terjangkau"
-          </p>
-          <p class="text-sm text-slate-400 leading-relaxed max-w-md">
-            Penyedia layanan internet WiFi rumahan, UMKM, dan solusi jaringan fiber optik terpercaya yang berkomitmen menghadirkan konektivitas berkualitas tinggi hingga ke pelosok daerah.
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm mb-4">
+            Penyedia layanan internet WiFi Rumahan Unlimited dan Voucher Hotspot Online dengan komitmen <em>"Menjangkau yang belum terjangkau"</em>.
           </p>
         </div>
 
-        <!-- Tautan Cepat -->
-        <div class="lg:col-span-3">
+        <!-- Navigasi Cepat -->
+        <div class="md:col-span-3">
           <h4 class="font-display font-bold text-white text-base mb-4">Navigasi Cepat</h4>
-          <ul class="space-y-2.5 text-sm">
+          <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href="#beranda" class="hover:text-sky-400 transition-colors">Beranda</a></li>
-            <li><a href="#tentang" class="hover:text-sky-400 transition-colors">Profil Perusahaan</a></li>
-            <li><a href="#voucher" class="hover:text-amber-400 transition-colors">Beli Voucher WiFi Online</a></li>
-            <li><a href="#paket" class="hover:text-sky-400 transition-colors">Paket WiFi Rumahan (150rb)</a></li>
-            <li><a href="#keunggulan" class="hover:text-sky-400 transition-colors">Keunggulan Layanan</a></li>
-            <li><a href="#daftar" class="hover:text-sky-400 transition-colors">Cek Jangkauan & Daftar</a></li>
+            <li><a href="#tentang" class="hover:text-sky-400 transition-colors">Tentang Perusahaan</a></li>
+            <li><a href="#voucher" class="hover:text-orange-400 transition-colors">Voucher WiFi Online</a></li>
+            <li><a href="#paket" class="hover:text-sky-400 transition-colors">WiFi Rumahan Rp 150rb</a></li>
+            <li><a href="#keunggulan" class="hover:text-sky-400 transition-colors">Keunggulan Jaringan</a></li>
           </ul>
         </div>
 
-        <!-- Kontak Resmi -->
-        <div class="lg:col-span-4">
-          <h4 class="font-display font-bold text-white text-base mb-4">Kontak & Layanan Pelanggan</h4>
+        <!-- Kontak Perusahaan -->
+        <div class="md:col-span-4">
+          <h4 class="font-display font-bold text-white text-base mb-4">Hubungi Kami</h4>
           <ul class="space-y-3 text-sm text-slate-400">
-            <li class="flex items-start gap-3">
-              <i data-lucide="building" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-              <span>PT Teknologi Radiansi Informasi (TRI.NET)</span>
-            </li>
             <li class="flex items-center gap-3">
               <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <a href="https://wa.me/628211776352" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">
-                WhatsApp Admin: +62 821-1776-352
-              </a>
+              <a href="https://wa.me/628211776352" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+62 821-1776-352 (WhatsApp Admin)</a>
             </li>
             <li class="flex items-center gap-3">
-              <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
-              <a href="mailto:teknologiradiansiinformasi@gmail.com" class="hover:text-amber-400 transition-colors break-all">
-                teknologiradiansiinformasi@gmail.com
-              </a>
+              <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <a href="mailto:teknologiradiansiinformasi@gmail.com" class="hover:text-white transition-colors break-all">teknologiradiansiinformasi@gmail.com</a>
             </li>
-            <li class="flex items-center gap-3">
-              <i data-lucide="clock" class="w-4 h-4 text-sky-400 shrink-0"></i>
-              <span>Layanan Teknis & Pembelian Voucher Online: 24 Jam</span>
+            <li class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>Layanan Pelanggan & Support Teknis 24/7</span>
             </li>
           </ul>
         </div>
 
       </div>
 
-      <!-- Copyright -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>&copy; <span id="tahun-sekarang"></span> PT TEKNOLOGI RADIANSI INFORMASI (TRI.NET). Hak Cipta Dilindungi Undang-Undang.</p>
-        <p>Menjangkau yang belum terjangkau</p>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="tahun-sekarang">2026</span> PT Teknologi Radiansi Informasi (TRI.NET). Hak Cipta Dilindungi.</p>
+        <p>Tagline: "Menjangkau yang belum terjangkau"</p>
       </div>
     </div>
   </footer>
 
-  <!-- Tombol WhatsApp Mengambang (Floating CTA) -->
+  <!-- Tombol Scroll ke Atas (Kiri Bawah) -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    onclick="scrollToTop()"
+    aria-label="Kembali ke Atas"
+    title="Kembali ke Atas"
+    class="fixed bottom-5 left-5 z-40 w-12 h-12 rounded-full bg-trinet-blue hover:bg-blue-700 text-white shadow-xl shadow-blue-950/30 flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none hover:scale-110">
+    <i data-lucide="arrow-up" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Tombol WhatsApp Mengambang (Kanan Bawah - Khusus Logo WA Saja) -->
   <a 
     href="https://wa.me/628211776352?text=Halo%20Admin%20TRI.NET,%20saya%20ingin%20bertanya%20tentang%20layanan%20WiFi%20/%20Voucher%20Online." 
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat WhatsApp Admin TRI.NET"
-    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-trinet-green hover:bg-green-700 text-white font-bold text-sm shadow-xl shadow-green-900/30 transition-transform hover:scale-105">
-    <i data-lucide="message-circle" class="w-5 h-5"></i>
-    <span class="hidden sm:inline">Chat Admin (+62 821-1776-352)</span>
+    title="Chat WhatsApp Admin (+62 821-1776-352)"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl shadow-green-950/30 flex items-center justify-center transition-transform hover:scale-110">
+    <!-- Ikon Logo WhatsApp SVG Resmi -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="w-7 h-7">
+      <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    </svg>
   </a>
 
   <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
   <script>
     // Inisialisasi ikon Lucide
     lucide.createIcons();
+
+    // Fungsi Scroll ke Atas
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        scrollTopBtn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        scrollTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        scrollTopBtn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Animasi Typewriter di Beranda
+    (function initTypewriter() {
+      const targetEl = document.getElementById('typewriter-text');
+      if (!targetEl) return;
+
+      const kalimatList = [
+        'Pelosok Negeri',
+        'Rumah & Keluarga',
+        'Pelaku UMKM',
+        'Desa Digital',
+        'Kantor & Sekolah'
+      ];
+      let indexKalimat = 0;
+      let indexHuruf = kalimatList[0].length;
+      let sedangMenghapus = true;
+
+      function ketikLoop() {
+        const teksAktif = kalimatList[indexKalimat];
+
+        if (sedangMenghapus) {
+          indexHuruf--;
+          targetEl.textContent = teksAktif.substring(0, indexHuruf);
+          if (indexHuruf <= 0) {
+            sedangMenghapus = false;
+            indexKalimat = (indexKalimat + 1) % kalimatList.length;
+            setTimeout(ketikLoop, 350);
+            return;
+          }
+          setTimeout(ketikLoop, 55);
+        } else {
+          indexHuruf++;
+          targetEl.textContent = teksAktif.substring(0, indexHuruf);
+          if (indexHuruf >= teksAktif.length) {
+            sedangMenghapus = true;
+            setTimeout(ketikLoop, 2200);
+            return;
+          }
+          setTimeout(ketikLoop, 95);
+        }
+      }
+
+      setTimeout(ketikLoop, 2000);
+    })();
+
+    // Animasi Wallpaper Jaringan Internet Bergerak (Constellation Network Canvas)
+    (function initNetworkCanvas() {
+      const canvas = document.getElementById('network-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+
+      function resizeCanvas() {
+        const parent = canvas.parentElement;
+        width = canvas.width = parent.offsetWidth;
+        height = canvas.height = parent.offsetHeight;
+
+        const jumlahNode = Math.min(Math.floor((width * height) / 16000), 65);
+        nodes = [];
+        for (let i = 0; i < jumlahNode; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: (Math.random() - 0.5) * 0.65,
+            radius: Math.random() * 2 + 1.5
+          });
+        }
+      }
+
+      function animateNetwork() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+        const nodeColor = isDark ? 'rgba(56, 189, 248, 0.7)' : 'rgba(2, 132, 199, 0.5)';
+        const maxDist = 145;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n1 = nodes[i];
+          n1.x += n1.vx;
+          n1.y += n1.vy;
+
+          if (n1.x < 0 || n1.x > width) n1.vx *= -1;
+          if (n1.y < 0 || n1.y > height) n1.vy *= -1;
+
+          // Gambar titik node jaringan
+          ctx.beginPath();
+          ctx.arc(n1.x, n1.y, n1.radius, 0, Math.PI * 2);
+          ctx.fillStyle = nodeColor;
+          ctx.fill();
+
+          // Hubungkan node berdekatan dengan garis sinyal
+          for (let j = i + 1; j < nodes.length; j++) {
+            const n2 = nodes[j];
+            const dx = n1.x - n2.x;
+            const dy = n1.y - n2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (isDark ? 0.35 : 0.25);
+              ctx.beginPath();
+              ctx.moveTo(n1.x, n1.y);
+              ctx.lineTo(n2.x, n2.y);
+              ctx.strokeStyle = isDark
+                ? `rgba(56, 189, 248, ${alpha})`
+                : `rgba(0, 102, 204, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animateNetwork);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      animateNetwork();
+    })();
 
     // Fungsi Toggle Mode Siang / Malam
     function toggleTheme() {
@@ -1007,8 +1160,11 @@
     // Nomor WhatsApp Resmi Admin / Perusahaan TRI.NET
     const NOMOR_WHATSAPP_ADMIN = '628211776352';
 
-    // Set tahun dinamis di footer
-    document.getElementById('tahun-sekarang').textContent = new Date().getFullYear();
+    // Set tahun dinamis di footer secara aman
+    const tahunEl = document.getElementById('tahun-sekarang');
+    if (tahunEl) {
+      tahunEl.textContent = new Date().getFullYear();
+    }
 
     // Toggle Menu Mobile
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
